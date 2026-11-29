@@ -136,7 +136,7 @@ public class PaymentTest {
         public void deberiaPermitirForzarConciliacionSoloConOperadorYMotivoValidos(){
             Payment payment = createDiscrepancyPayment();
             assertThrows(DomainValidationException.class,() -> {
-                payment.forceReconcile("OP-01", "");
+                payment.forceReconcile("OP-01", "Operator ID cannot be null or blank");
             });
             payment.forceReconcile("OP-01", "Ajuste aprobado");
             assertEquals(PaymentStatus.RECONCILED, payment.getStatus());

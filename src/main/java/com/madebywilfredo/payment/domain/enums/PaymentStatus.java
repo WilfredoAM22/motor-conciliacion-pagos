@@ -40,7 +40,7 @@ public boolean isTerminal(){
 }
 
 
-//¿Qué hace este bloque de codigo?
+//¿Qué hace este PaymentStatus?
 //En conjunto, verifica dos cosas: que el destino no sea nulo y
 // que ese destino esté dentro de las transiciones permitidas del estado actual.
-//ATT WILFREDO
+//ATT: WILFREDO
