@@ -18,6 +18,7 @@ public class Payment {
     private final BigDecimal amount;
     private final BigDecimal taxAmount;
     private final String currency;
+    private final Instant createdAt;
     private final List<PaymentAuditEvent> auditHistory;
     private PaymentStatus status;
     private BigDecimal bankSettledAmount;
@@ -31,6 +32,7 @@ public class Payment {
         this.amount = amount;
         this.taxAmount = taxAmount;
         this.currency = currency;
+        this.createdAt = Instant.now();
         this.auditHistory = new ArrayList<>();
         this.auditHistory.add(new PaymentAuditEvent(null, PaymentStatus.PENDING, "SYSTEM", "Payment created", Instant.now()));
         this.status = PaymentStatus.PENDING;
@@ -192,9 +194,13 @@ public class Payment {
         return this.status;
     }
 
+    public Instant getCreatedAt() { return this.createdAt; }
+
     public BigDecimal getAmount() {
         return this.amount;
     }
+
+    public  String getCurrency(){return this.currency;}
 
     public BigDecimal getTaxAmount() {
         return this.taxAmount;
