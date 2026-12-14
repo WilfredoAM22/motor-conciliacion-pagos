@@ -41,6 +41,51 @@ public class Payment {
         this.reversalAttempts = 0;
     }
 
+    private Payment(
+            UUID id,
+            String sourceAccount,
+            String destinationAccount,
+            BigDecimal amount,
+            BigDecimal taxAmount,
+            String currency,
+            PaymentStatus status,
+            String bankReference,
+            BigDecimal bankSettledAmount,
+            int reversalAttempts,
+            Instant createdAt,
+            List<PaymentAuditEvent> auditHistory) {
+        this.id = id;
+        this.sourceAccount = sourceAccount;
+        this.destinationAccount = destinationAccount;
+        this.amount = amount;
+        this.taxAmount = taxAmount;
+        this.currency = currency;
+        this.status = status;
+        this.bankReference = bankReference;
+        this.bankSettledAmount = bankSettledAmount;
+        this.reversalAttempts = reversalAttempts;
+        this.createdAt = createdAt;
+        this.auditHistory = auditHistory != null ? new ArrayList<>(auditHistory) : new ArrayList<>();
+    }
+
+
+    public static Payment rehydrate(
+            UUID id,
+            String sourceAccount,
+            String destinationAccount,
+            BigDecimal amount,
+            BigDecimal taxAmount,
+            String currency,
+            PaymentStatus status,
+            String bankReference,
+            BigDecimal bankSettledAmount,
+            int reversalAttempts,
+            Instant createdAt,
+            List<PaymentAuditEvent> auditHistory) {
+        return new Payment(id, sourceAccount, destinationAccount, amount, taxAmount, currency, status, bankReference, bankSettledAmount, reversalAttempts, createdAt, auditHistory
+        );
+    }
+
     public static Payment create(
             String sourceAccount,
             String destinationAccount,
@@ -194,13 +239,15 @@ public class Payment {
         return this.status;
     }
 
-    public Instant getCreatedAt() { return this.createdAt; }
+    public Instant getCreatedAt() {
+        return this.createdAt;
+    }
 
     public BigDecimal getAmount() {
         return this.amount;
     }
 
-    public  String getCurrency(){return this.currency;}
+    public String getCurrency() {return this.currency;}
 
     public BigDecimal getTaxAmount() {
         return this.taxAmount;
@@ -217,6 +264,13 @@ public class Payment {
     public List<PaymentAuditEvent> getAuditHistory() {
         return List.copyOf(this.auditHistory);
     }
+
+    public String getSourceAccount() {return this.sourceAccount;}
+
+    public String getDestinationAccount() {return this.destinationAccount;}
+
+    public String getBankReference() {return this.bankReference;}
+
 
 }
 

@@ -7,6 +7,6 @@ public record PaymentAuditEvent(
     PaymentStatus toStatus,
     String actor,
     String reason,
-    Instant ocurrentAt
+    Instant occurredAt
 )
 {}

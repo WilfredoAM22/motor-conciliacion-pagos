@@ -20,10 +20,10 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({PostgresPaymentRepositoryAdapter.class, PaymentPersistenceMapper.class})
-@Testcontainers
+@Import({PostgresPaymentRepositoryAdapter.class, PaymentPersistenceMapperImpl.class})@Testcontainers
 class PostgresPaymentRepositoryAdapterIT {
 
     @Container
@@ -85,7 +85,7 @@ class PostgresPaymentRepositoryAdapterIT {
         assertTrue(reconstructedOpt.isPresent(),"El pago debería recuperarse de la base de datos");
         Payment reconstructed = reconstructedOpt.get();
         List<PaymentStatus> actualStatuses = reconstructed.getAuditHistory().stream()
-         .map(PaymentAuditEvent::getToStatus)
+         .map(PaymentAuditEvent::toStatus)
                 .toList();
 
         assertAll("Verificación de estado DISCREPANCY y orden cronológico de auditoría",

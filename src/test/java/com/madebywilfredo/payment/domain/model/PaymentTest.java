@@ -103,7 +103,7 @@ public class PaymentTest {
                     () -> assertEquals(PaymentStatus.SETTLED, lastEvent.fromStatus()),
                     () -> assertEquals(PaymentStatus.RECONCILED, lastEvent.toStatus()),
                     () -> assertEquals("SYSTEM", lastEvent.actor()),
-                    () -> assertNotNull(lastEvent.ocurrentAt()),
+                    () -> assertNotNull(lastEvent.occurredAt()),
                     () -> assertFalse(lastEvent.reason().isBlank()));
         }
 
